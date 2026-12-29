@@ -2,4 +2,5 @@
 lib/python3.13
 bin
 include
-files/
+data/files/*
+*cases.csv*
