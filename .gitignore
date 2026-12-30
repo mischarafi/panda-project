@@ -5,3 +5,5 @@ include
 data/*
 data/!*.py
 *cases.csv*
+output.csv
+.vscode/settings.json
