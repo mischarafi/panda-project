@@ -7,3 +7,4 @@ data/!*.py
 *cases.csv*
 output.csv
 .vscode/settings.json
+scanner/__pycache__/duplicates.cpython-313.pyc

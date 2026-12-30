@@ -1,6 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
+from scanner.duplicates import get_duplicates
 from scanner.no_id import *
 
 plans_csv = Path("data", "plans.csv")
@@ -35,12 +36,8 @@ cases_csv = Path("data/cases.csv")
 cases_df = pd.read_csv(cases_csv)
 
 recovered_ids = get_recovered_id(cases_df, folders_df)
+dup_folders = get_duplicates(folders_df)
 
-
-plans = pd.concat([recovered_ids])
+plans = pd.concat([recovered_ids, dup_folders])
 
 plans.to_csv(path_or_buf=plans_csv,index=False)
-
-#Duplicates --> find where there are two folders that have the same name (one will have _copy but check ignore)
-
-
