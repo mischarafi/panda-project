@@ -2,6 +2,7 @@ from pathlib import Path
 import pandas as pd
 
 from scanner.duplicates import get_duplicates
+from scanner.misnamed import get_misnamed
 from scanner.no_id import *
 
 plans_csv = Path("data", "plans.csv")
@@ -37,7 +38,17 @@ cases_df = pd.read_csv(cases_csv)
 
 recovered_ids = get_recovered_id(cases_df, folders_df)
 dup_folders = get_duplicates(folders_df)
+misnamed_paths = get_misnamed(cases_df, folders_df)
 
-plans = pd.concat([recovered_ids, dup_folders])
+plans = pd.concat([recovered_ids, dup_folders, misnamed_paths])
 
 plans.to_csv(path_or_buf=plans_csv,index=False)
+
+
+
+#     MISNAMED = "misnamed"
+#     MISSING = "missing"
+#     MISPLACED = "misplaced"
+#     NO_ID = "no_id"
+#     ORPHANED = "orphaned"
+#     NONE = "none"
