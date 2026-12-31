@@ -53,8 +53,7 @@ def get_misnamed(cases_df: DataFrame, folders_df: DataFrame):
 
     # fix the path
     output["new_path"] = [
-        row.path.parent
-        / f"{row.case_id}_{row.client_last_MASTER}_{row.client_first_MASTER}"
+        row.path.parent / f"{row.case_id}_{row.client_last_MASTER}_{row.client_first_MASTER}"
         for row in output.itertuples()
     ]
 
