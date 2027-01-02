@@ -11,3 +11,4 @@ scanner/__pycache__/duplicates.cpython-313.pyc
 
 .venv/
 __pycache__/
+.env
