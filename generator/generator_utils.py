@@ -13,7 +13,7 @@ class Defect(Enum):
     NONE = "none"
 
 @dataclass(frozen=True)
-class Case():
+class Case:
     case_id: str
     client_last: str
     client_first: str

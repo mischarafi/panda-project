@@ -1,6 +1,11 @@
+from io import StringIO
 from pathlib import Path
+import json
 import pandas as pd
+from dataclasses import asdict
 
+from salesforce.sf_connection import get_sf_connection
+from salesforce.sf_read import get_sf_cases
 from scanner.duplicates import get_duplicates
 from scanner.misnamed import get_misnamed
 from scanner.misplaced import get_misplaced
@@ -35,8 +40,8 @@ for matter_type in data_dir:
 
 folders_df = pd.DataFrame(folder_cases)
 
-cases_csv = Path("data/cases.csv")
-cases_df = pd.read_csv(cases_csv)
+cases = get_sf_cases()
+cases_df = pd.DataFrame(cases)
 
 recovered_ids = get_recovered_id(cases_df, folders_df)
 dup_folders = get_duplicates(folders_df)
@@ -45,11 +50,3 @@ misplaced = get_misplaced(cases_df, folders_df)
 plans = pd.concat([recovered_ids, dup_folders, misnamed_paths, misplaced])
 
 plans.to_csv(path_or_buf=plans_csv, index=False)
-
-
-#     MISNAMED = "misnamed"
-#     MISSING = "missing"
-#     MISPLACED = "misplaced"
-#     NO_ID = "no_id"
-#     ORPHANED = "orphaned"
-#     NONE = "none"

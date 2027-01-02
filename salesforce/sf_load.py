@@ -1,12 +1,11 @@
-from simple_salesforce.api import Salesforce
 import pandas as pd
 from salesforce.sf_connection import get_sf_connection
 
 
 sf = get_sf_connection()
 
-cases = pd.read_csv("data/cases.csv").head(5)
-cases = pd.read_csv("data/cases.csv").head(5)
+# cases = pd.read_csv("data/cases.csv").head(5)
+cases = pd.read_csv("data/cases.csv")
 
 records = [
     {
