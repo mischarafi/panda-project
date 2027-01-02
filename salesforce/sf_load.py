@@ -19,7 +19,4 @@ records = [
     for row in cases.itertuples()
 ]
 
-results = sf.bulk.case__c.upsert(records, "case_id__c")
-
-for record, result in zip(records, results):
-    print(record["case_id__c"], result["success"], result["errors"])
+sf.bulk.case__c.upsert(records, "case_id__c")
